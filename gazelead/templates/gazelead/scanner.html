@@ -1,0 +1,112 @@
+<div class="grid-2">
+  <div class="surface-card">
+    <h2>Live Website &amp; Play Store Friction Scanner</h2>
+    <p class="card-desc">SSRF-protected scan checks static forms, portals, raw <span class="mono">wa.me</span> links, FAQ/AI gaps, <span class="mono">/careers</span> roles, and Play Store ratings.</p>
+    <form id="scan-form">
+      <div class="grid-2">
+        <div class="field">
+          <label for="scan-company">Company Name</label>
+          <input class="input" id="scan-company" placeholder="e.g. Deccan Fleet Services" required />
+        </div>
+        <div class="field">
+          <label for="scan-url">Website or Google Play URL</label>
+          <input class="input" id="scan-url" placeholder="https://example.com or play.google.com/..." required />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="scan-contact">Contact Name</label>
+          <input class="input" id="scan-contact" placeholder="Rahul Sharma" />
+        </div>
+        <div class="field">
+          <label for="scan-role">Contact Role</label>
+          <input class="input" id="scan-role" placeholder="COO / Founder / CTO" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="scan-email">Contact Email (optional SMTP fallback)</label>
+          <input class="input" type="email" id="scan-email" placeholder="ops@company.com" />
+        </div>
+        <div class="field">
+          <label for="scan-linkedin">LinkedIn Profile URL (optional)</label>
+          <input class="input" id="scan-linkedin" placeholder="https://linkedin.com/in/..." />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="scan-geo">Geography</label>
+          <select class="select" id="scan-geo">
+            <option value="India">India</option>
+            <option value="Global">Global (US/UK/UAE/SG/EU)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="scan-industry">Vertical / Industry</label>
+          <select class="select" id="scan-industry">
+            <option value="Rentals & Fleet">Rentals &amp; Fleet</option>
+            <option value="Insurance & Field Ops">Insurance &amp; Field Ops</option>
+            <option value="Education & EdTech">Education &amp; EdTech</option>
+            <option value="Logistics & SME Operations">Logistics &amp; SME Operations</option>
+            <option value="SaaS & Technology">SaaS &amp; Technology</option>
+            <option value="E-Commerce & Distribution">E-Commerce &amp; Distribution</option>
+            <option value="EV & Hardware Ops">EV &amp; Hardware Ops</option>
+            <option value="Public Policy & Institutions">Public Policy &amp; Institutions</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="scan-notes">Observed Friction Notes / Job Post Snippet</label>
+        <textarea class="textarea" id="scan-notes" rows="2" placeholder="e.g. Hiring MIS Excel Executive; enquiry uses raw wa.me link and static PDF orders"></textarea>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn" id="scan-preview-btn">Preview Diagnosis</button>
+        <button type="submit" class="btn btn-primary" id="scan-submit-btn">Scan &amp; Save to Queue</button>
+      </div>
+    </form>
+
+    <div id="scan-preview-card" class="preview-box" style="display:none;"></div>
+  </div>
+
+  <div class="surface-card">
+    <h2>Sales Navigator CSV / Domain Batch Importer</h2>
+    <p class="card-desc">Paste CSV rows (with header) or plain company domains/LinkedIn URLs (one per line) to batch-diagnose into the queue.</p>
+    <div class="field">
+      <label for="batch-text">CSV or Domain List (up to 25 per batch)</label>
+      <textarea class="textarea mono" id="batch-text" rows="12" placeholder="company,domain,name,role,geography,industry,notes
+Sunrise Logistics,sunriselogistics.in,Vikram Nair,COO,India,Logistics & SME Operations,Manual Excel dispatch
+BluePeak SaaS,bluepeaksaas.io,Sarah Jenkins,VP Support,Global,SaaS & Technology,Static FAQ and mailto tickets"></textarea>
+    </div>
+    <button type="button" class="btn btn-accent" id="batch-import-btn">Run Batch Scan &amp; Queue</button>
+  </div>
+</div>
+
+<div class="surface-card">
+  <h2>India &amp; Global Live Problem Radar</h2>
+  <p class="card-desc">Keyless live discovery across public websites (Bing RSS), LinkedIn X-Ray people search, mobile app ratings (iTunes Radar), and manual-ops job postings.</p>
+  <div class="filter-group">
+    <select class="select" id="disc-mode">
+      <option value="live_web">Live Web Friction Search</option>
+      <option value="linkedin_xray">LinkedIn X-Ray People</option>
+      <option value="app_friction">Mobile App Friction Radar</option>
+      <option value="manual_jobs">Job-Post Manual-Ops Radar</option>
+    </select>
+    <select class="select" id="disc-geo">
+      <option value="Both">India + Global</option>
+      <option value="India">India Only</option>
+      <option value="Global">Global Only</option>
+    </select>
+    <input class="input" id="disc-industry" placeholder="Industry filter (optional)" />
+    <select class="select" id="disc-pillar">
+      <option value="">Any Pillar</option>
+      {% for p in pillars %}
+      <option value="{{ p.key }}">{{ p.short }}</option>
+      {% endfor %}
+    </select>
+    <input class="input" id="disc-keyword" placeholder="Keyword (e.g. Excel, wa.me, EV)" />
+    <button class="btn btn-primary" id="discover-btn">Find Problem Leads</button>
+  </div>
+  <div id="discovery-source-meta" class="hint" style="margin-top:8px;"></div>
+  <div class="xray-box" id="xray-preview" style="display:none;"></div>
+  <div class="candidate-grid" id="discovery-grid"></div>
+</div>

@@ -1,0 +1,77 @@
+<div class="metrics-grid">
+  <div class="metric-card">
+    <div class="metric-label">Diagnosed Accounts</div>
+    <div class="metric-value" id="metric-total">0</div>
+    <div class="metric-note">India &amp; Global pipeline</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Pending Approval</div>
+    <div class="metric-value" id="metric-pending">0</div>
+    <div class="metric-note">Awaiting Leadership gate</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Approved &amp; Ready</div>
+    <div class="metric-value" id="metric-approved">0</div>
+    <div class="metric-note">Lint-verified for Co-Pilot</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Blueprint Views</div>
+    <div class="metric-value" id="metric-views">0</div>
+    <div class="metric-note">Live prospect reads</div>
+  </div>
+</div>
+
+<div class="surface-card">
+  <div class="toolbar">
+    <div class="filter-group">
+      <input class="input" id="filter-search" placeholder="Search company, contact, proof..." style="min-width:200px;" />
+      <select class="select" id="filter-geo">
+        <option value="">All Geographies</option>
+        <option value="India">India</option>
+        <option value="Global">Global</option>
+      </select>
+      <select class="select" id="filter-pillar">
+        <option value="">All 4 Pillars</option>
+        {% for p in pillars %}
+        <option value="{{ p.key }}">{{ p.short }}</option>
+        {% endfor %}
+      </select>
+      <select class="select" id="filter-status">
+        <option value="">All Statuses</option>
+        <option value="diagnosed">Diagnosed</option>
+        <option value="pending_approval">Pending Approval</option>
+        <option value="approved">Approved</option>
+        <option value="connection_sent">Invite Sent</option>
+        <option value="accepted">Accepted</option>
+        <option value="solution_sent">Solution Sent</option>
+        <option value="blueprint_viewed">Blueprint Viewed</option>
+        <option value="replied">Replied</option>
+        <option value="discovery_booked">Discovery Booked</option>
+        <option value="archived">Archived</option>
+      </select>
+    </div>
+
+    <div class="filter-group" id="bulk-approve-wrap">
+      <button class="btn btn-sm" id="queue-batch-btn" title="Distribute approved leads to reps with IST quota room">Auto-Assign Daily Batch</button>
+      <select class="select" id="bulk-assignee"></select>
+      <button class="btn btn-accent btn-sm" id="bulk-approve-btn">Bulk Approve &amp; Assign</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:28px;"></th>
+          <th>Company &amp; Contact</th>
+          <th>Pillar &amp; SyncGaze Proof</th>
+          <th>Pain / Lint</th>
+          <th>Workflow Status</th>
+          <th>Blueprint</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="queue-tbody"></tbody>
+    </table>
+  </div>
+</div>

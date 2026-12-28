@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}SyncGaze GazeLead — Diagnostic LinkedIn Outbound Workspace{% endblock %}</title>
+  <meta name="description" content="SyncGaze Private Limited internal outbound workspace for problem-first LinkedIn lead diagnosis, zero-revenue-hype messaging, and shareable 1-page Solution Blueprints." />
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  <link rel="stylesheet" href="{% static 'gazelead/css/workspace.css' %}" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">SG</div>
+        <div>
+          <div class="brand-title">SyncGaze GazeLead</div>
+          <div class="brand-subtitle">syncgaze.in · Outbound Engine</div>
+        </div>
+      </div>
+
+      <div class="nav-group-label">Workspace</div>
+      <nav class="nav-list" aria-label="Workspace Navigation">
+        <button class="nav-btn active" data-tab="queue" id="nav-queue">
+          <span>Outbound Queue</span>
+          <span class="nav-count" id="nav-count-queue">0</span>
+        </button>
+        <button class="nav-btn" data-tab="scanner" id="nav-scanner">
+          <span>Problem Scanner</span>
+          <span class="nav-count">Scan</span>
+        </button>
+        <button class="nav-btn" data-tab="composer" id="nav-composer">
+          <span>Composer &amp; Linter</span>
+          <span class="nav-count" id="nav-count-pending">0</span>
+        </button>
+        <button class="nav-btn" data-tab="playbooks" id="nav-playbooks">
+          <span>Playbooks</span>
+          <span class="nav-count" id="nav-count-playbooks">8</span>
+        </button>
+      </nav>
+
+      <div class="nav-group-label">Operations</div>
+      <nav class="nav-list" aria-label="Operations Navigation">
+        <button class="nav-btn" data-tab="integrations" id="nav-integrations">
+          <span>Dispatch &amp; Extension</span>
+        </button>
+        <button class="nav-btn" data-tab="team" id="nav-team">
+          <span>Team &amp; Audit Logs</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="quota-box">
+          <div class="quota-head">
+            <span>Daily Safe Cap</span>
+            <span id="quota-label">0 / 25 IST</span>
+          </div>
+          <div class="quota-track"><div class="quota-fill" id="quota-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="actor-switcher">
+          <label for="actor-select">Active Team Profile</label>
+          <select id="actor-select"></select>
+        </div>
+
+        <div class="role-indicator">
+          <span id="role-badge" class="badge badge-ok">Leadership · Admin</span>
+          <span class="hint" style="margin:0;">{{ backend_label }}</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Outbound Queue &amp; Co-Pilot</h1>
+          <p id="page-subtitle">Diagnose first, approve as leadership, and dispatch safely within daily IST caps.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn" id="refresh-btn">Refresh</button>
+          <a class="btn" href="/api/extension.zip">Download Chrome Ext (.zip)</a>
+          <button class="btn btn-primary" id="topbar-scan-btn">+ Scan New Company</button>
+        </div>
+      </header>
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <!-- Slide-Over Co-Pilot Dispatch Drawer -->
+  <div class="drawer-backdrop" id="copilot-backdrop" aria-hidden="true"></div>
+  <aside class="copilot-drawer" id="copilot-drawer" aria-label="Co-Pilot Dispatch Drawer">
+    <div class="drawer-head">
+      <div>
+        <strong id="drawer-company" style="font-size:15px;">—</strong>
+        <div class="hint" id="drawer-contact">—</div>
+      </div>
+      <button class="btn btn-sm" id="drawer-close-btn" aria-label="Close Co-Pilot Drawer">Close</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <script src="{% static 'gazelead/js/workspace.js' %}"></script>
+</body>
+</html>

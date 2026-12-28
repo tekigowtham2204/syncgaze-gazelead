@@ -1,0 +1,57 @@
+<div class="surface-card">
+  <h2>Team Accounts &amp; Daily IST Safety Quotas</h2>
+  <p class="card-desc">Protects SyncGaze founder &amp; sales intern LinkedIn profiles with hard velocity caps (25 invites / 40 DMs per IST day).</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Team Member</th>
+          <th>Role</th>
+          <th>Assigned Leads</th>
+          <th>Connections Today</th>
+          <th>DMs Today</th>
+        </tr>
+      </thead>
+      <tbody id="team-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="surface-card">
+  <div class="toolbar">
+    <div>
+      <h2>Immutable Audit Ledger</h2>
+      <p class="card-desc" style="margin:0;">Append-only log of scans, lint blocks, leadership approvals, Co-Pilot sends, webhooks, blueprint views &amp; SMTP fallbacks.</p>
+    </div>
+    <div class="filter-group">
+      <select class="select" id="audit-action-filter">
+        <option value="">All Actions</option>
+        <option value="lead_scanned">lead_scanned</option>
+        <option value="draft_edited">draft_edited</option>
+        <option value="lint_blocked">lint_blocked</option>
+        <option value="submitted_for_approval">submitted_for_approval</option>
+        <option value="lead_approved">lead_approved</option>
+        <option value="lead_assigned">lead_assigned</option>
+        <option value="status_updated">status_updated</option>
+        <option value="copilot_copied">copilot_copied</option>
+        <option value="extension_sent">extension_sent</option>
+        <option value="webhook_pushed">webhook_pushed</option>
+        <option value="blueprint_viewed">blueprint_viewed</option>
+        <option value="smtp_fallback_sent">smtp_fallback_sent</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Actor</th>
+          <th>Action</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody id="audit-tbody"></tbody>
+    </table>
+  </div>
+</div>

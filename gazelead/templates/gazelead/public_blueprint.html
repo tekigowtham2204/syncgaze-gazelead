@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ bp.company_name }} — Solution Architecture Blueprint | SyncGaze</title>
+  <meta name="description" content="Focused 1-page technical workflow blueprint prepared by SyncGaze Private Limited for {{ bp.company_name }}." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 18px 54px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 28px 34px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #0f766e;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .tag {
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14.5px;
+    }
+    .body {
+      padding: 28px 34px;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0f766e;
+    }
+    h2:first-child { margin-top: 0; }
+    .diagnosis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .box strong {
+      display: block;
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+    .diagram-wrap {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      background: #fafbfd;
+      margin-top: 8px;
+    }
+    .nodes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .node {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .node .k {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f766e;
+    }
+    .node .t {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+    .node p {
+      margin: 0;
+      font-size: 12px;
+      color: #475569;
+    }
+    .proof-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 8px;
+    }
+    .proof-box h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    .proof-box p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+    .metrics {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .metric-pill {
+      background: #ffffff;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cta-bar {
+      margin-top: 24px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+    .cta-btn:hover { background: #1e293b; }
+    .foot {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 14px 34px;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media (max-width: 680px) {
+      .diagnosis-grid, .nodes { grid-template-columns: 1fr; }
+      .header, .body, .foot { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="mark">SG</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">SyncGaze Engineering</div>
+            <div style="font-size:11.5px;color:#94a3b8;">syncgaze.in · DPIIT Recognised Startup</div>
+          </div>
+        </div>
+        <div class="tag">{{ bp.pillar_label }}</div>
+      </div>
+      <h1>Solution Architecture Note for {{ bp.company_name }}</h1>
+      <p class="subtitle">Prepared for {{ bp.contact_name|default:"Operations Team" }}{% if bp.contact_role %} ({{ bp.contact_role }}){% endif %} · Focused strictly on workflow reliability — no sales deck.</p>
+    </header>
+
+    <section class="body">
+      <h2>1. Observed Workflow Friction</h2>
+      <div class="diagnosis-grid">
+        <div class="box">
+          <strong>Public Symptom ({{ bp.company_domain }})</strong>
+          <p>{{ bp.detected_symptom }}</p>
+        </div>
+        <div class="box">
+          <strong>Resulting Operational Bottleneck</strong>
+          <p>{{ bp.bottleneck_summary }}</p>
+        </div>
+      </div>
+
+      <h2>2. Proposed 3-Node System Architecture</h2>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 740 54" width="100%" aria-hidden="true">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+          </defs>
+          <rect x="8" y="10" width="210" height="34" rx="7" fill="#0f172a"/>
+          <text x="113" y="31" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="Arial, sans-serif">{{ node_1.title }}</text>
+          <line x1="218" y1="27" x2="262" y2="27" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="265" y="10" width="210" height="34" rx="7" fill="#0f766e"/>
+          <text x="370" y="31" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="Arial, sans-serif">{{ node_2.title }}</text>
+          <line x1="475" y1="27" x2="519" y2="27" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="522" y="10" width="210" height="34" rx="7" fill="#1e293b"/>
+          <text x="627" y="31" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="Arial, sans-serif">{{ node_3.title }}</text>
+        </svg>
+        <div class="nodes">
+          <div class="node">
+            <div class="k">{{ node_1.step }}</div>
+            <div class="t">{{ node_1.title }}</div>
+            <p>{{ node_1.detail }}</p>
+          </div>
+          <div class="node">
+            <div class="k">{{ node_2.step }}</div>
+            <div class="t">{{ node_2.title }}</div>
+            <p>{{ node_2.detail }}</p>
+          </div>
+          <div class="node">
+            <div class="k">{{ node_3.step }}</div>
+            <div class="t">{{ node_3.title }}</div>
+            <p>{{ node_3.detail }}</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>3. Already Shipped in Production by SyncGaze</h2>
+      <div class="proof-box">
+        <h3>{{ case_study.name }} — {{ case_study.headline }}</h3>
+        <p>{{ case_study.summary }}</p>
+        <div class="metrics">
+          {% for m in case_study.metrics %}
+          <span class="metric-pill">{{ m }}</span>
+          {% endfor %}
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:#475569;"><strong>Stack:</strong> {{ case_study.stack }}</div>
+      </div>
+
+      <div class="cta-bar">
+        <div>
+          <strong style="display:block;font-size:14.5px;">Want to scope this build for {{ bp.company_name }}?</strong>
+          <span style="font-size:12.5px;color:#64748b;">Write directly to our engineering team — scope and architecture are mapped together.</span>
+        </div>
+        <a class="cta-btn" href="mailto:info@syncgaze.in?subject=Blueprint%20Walkthrough:%20{{ bp.company_name|urlencode }}">Scope with SyncGaze Engineering</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>SyncGaze Private Limited · info@syncgaze.in · +91 94943 65319</span>
+      <span>Reference: {{ bp.slug }} · View #{{ bp.view_count }}</span>
+    </footer>
+  </article>
+</body>
+</html>

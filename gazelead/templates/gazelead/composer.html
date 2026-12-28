@@ -1,0 +1,106 @@
+<div class="surface-card" style="padding:12px 16px;">
+  <div class="toolbar" style="margin:0;">
+    <div class="filter-group">
+      <label for="composer-lead-select" style="font-size:12px;font-weight:600;color:var(--ink-muted);">Selected Lead:</label>
+      <select class="select" id="composer-lead-select" style="min-width:270px;"></select>
+      <select class="select" id="composer-status-select" title="Update pipeline stage"></select>
+    </div>
+    <div class="filter-group">
+      <span id="comp-engine-label" class="hint" style="margin:0;"></span>
+      <a class="btn btn-sm" id="composer-blueprint-link" href="#" target="_blank" rel="noopener">Open Blueprint</a>
+      <button class="btn btn-sm btn-primary" id="composer-copilot-btn">Open Co-Pilot Drawer</button>
+    </div>
+  </div>
+</div>
+
+<div class="composer-layout" id="composer-content">
+  <div class="surface-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">
+      <h2 id="composer-company-head">—</h2>
+      <span class="badge badge-web" id="composer-pillar-badge">—</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div class="field" style="margin-bottom:6px;">
+        <label for="comp-contact-name">Contact Name</label>
+        <input class="input" id="comp-contact-name" placeholder="Decision maker name" />
+      </div>
+      <div class="field" style="margin-bottom:6px;">
+        <label for="comp-contact-role">Role / Title</label>
+        <input class="input" id="comp-contact-role" placeholder="Founder / COO / CTO" />
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="field" style="margin-bottom:6px;">
+        <label for="comp-contact-email">Email (SMTP Fallback)</label>
+        <input class="input" type="email" id="comp-contact-email" placeholder="ops@company.com" />
+      </div>
+      <div class="field" style="margin-bottom:6px;">
+        <label for="comp-linkedin-url">LinkedIn Profile URL</label>
+        <input class="input" id="comp-linkedin-url" placeholder="https://www.linkedin.com/in/..." />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Observed Symptom</label>
+      <p id="composer-symptom" style="margin:0;color:var(--ink);font-size:13px;"></p>
+    </div>
+    <div class="field">
+      <label>Operational Bottleneck</label>
+      <p id="composer-bottleneck" style="margin:0;color:var(--ink-secondary);font-size:12.8px;"></p>
+    </div>
+    <div class="field">
+      <label>Detected Public Signals</label>
+      <div class="signal-list" id="composer-signals"></div>
+    </div>
+    <div class="field">
+      <label>Matched SyncGaze Production Proof</label>
+      <div id="composer-proof" style="font-size:12.8px;background:var(--brand-accent-soft);border:1px solid var(--brand-accent-border);padding:10px 12px;border-radius:var(--radius-sm);"></div>
+    </div>
+    <div class="field" style="margin-bottom:0;">
+      <label>Proposed 3-Node System Architecture</label>
+      <div class="arch-steps" id="composer-arch"></div>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    <h2>Zero-Revenue-Hype Sequence Editor</h2>
+    <p class="card-desc">Blocks revenue/ROI claims and agency clichés before approval. Focus strictly on problem &rarr; engineering fix.</p>
+
+    <div class="linter-banner pass" id="composer-linter-banner"></div>
+
+    <div class="field">
+      <div class="label-row">
+        <label for="comp-note">Touch 1 — Connection Note</label>
+        <span class="counter" id="note-counter">0 / 280 chars</span>
+      </div>
+      <textarea class="textarea" id="comp-note" rows="3"></textarea>
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label for="comp-dm">Touch 2 — Diagnostic Solution DM (Post-Accept)</label>
+        <span class="counter" id="dm-counter">0 / 130 words</span>
+      </div>
+      <textarea class="textarea" id="comp-dm" rows="6"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="comp-followup">Touch 3 — Blueprint Follow-Up Note</label>
+      <textarea class="textarea" id="comp-followup" rows="3"></textarea>
+    </div>
+
+    <div class="row-actions" style="margin-top:12px;">
+      <button class="btn" id="comp-save-btn">Save Contact &amp; Lint</button>
+      <button class="btn" id="comp-rewrite-btn">Auto-Rewrite (Remove Hype)</button>
+      <button class="btn btn-primary" id="comp-submit-btn">Submit for Approval</button>
+    </div>
+
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <select class="select" id="comp-assign-select" style="width:auto;"></select>
+      <button class="btn btn-accent" id="comp-approve-btn">Approve &amp; Publish Blueprint</button>
+      <button class="btn btn-sm" id="comp-webhook-btn">Push Webhook</button>
+      <button class="btn btn-sm" id="comp-smtp-btn">Send Mail Fallback</button>
+    </div>
+  </div>
+</div>

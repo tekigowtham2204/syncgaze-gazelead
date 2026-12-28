@@ -1,0 +1,26 @@
+{% extends "gazelead/base.html" %}
+{% block content %}
+  <section class="view-panel active" id="tab-queue">
+    {% include "gazelead/queue.html" %}
+  </section>
+
+  <section class="view-panel" id="tab-scanner">
+    {% include "gazelead/scanner.html" %}
+  </section>
+
+  <section class="view-panel" id="tab-composer">
+    {% include "gazelead/composer.html" %}
+  </section>
+
+  <section class="view-panel" id="tab-playbooks">
+    {% include "gazelead/playbooks.html" %}
+  </section>
+
+  <section class="view-panel" id="tab-integrations">
+    {% include "gazelead/integrations.html" %}
+  </section>
+
+  <section class="view-panel" id="tab-team">
+    {% include "gazelead/audit_logs.html" %}
+  </section>
+{% endblock %}

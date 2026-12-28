@@ -1,0 +1,61 @@
+<div class="surface-card">
+  <h2>Manifest V3 Chrome Companion Extension (v1.1)</h2>
+  <p class="card-desc">Account-safe LinkedIn Co-Pilot scoped exclusively to <span class="mono">https://www.linkedin.com/in/*</span>. Includes team actor selector, unmatched-profile quick domain scan, and 1-click insertion.</p>
+  <div class="grid-3" style="margin-bottom:14px;">
+    <div class="arch-step">
+      <strong>Step 1</strong>
+      <span>Download Extension ZIP</span>
+      <p>Pre-configured to connect straight to this GazeLead server URL.</p>
+    </div>
+    <div class="arch-step">
+      <strong>Step 2</strong>
+      <span>Load Unpacked in Chrome</span>
+      <p>Unzip, open <span class="mono" style="white-space:nowrap;">chrome://extensions</span>, turn on Developer Mode, and click Load Unpacked.</p>
+    </div>
+    <div class="arch-step">
+      <strong>Step 3</strong>
+      <span>Match, Quick-Scan &amp; Send</span>
+      <p>Open any LinkedIn profile, choose your SyncGaze actor, insert copy &amp; log sent.</p>
+    </div>
+  </div>
+  <a class="btn btn-primary" href="/api/extension.zip">Download syncgaze-gazelead-chrome-extension.zip</a>
+</div>
+
+<div class="notice-bar" id="admin-integrations-notice" style="display:none;">
+  Leadership (<strong>Admin</strong>) role is required to view or update encrypted webhook secrets, enrichment/LLM API keys, and <span class="mono">mail.syncgaze.in</span> SMTP credentials. Switch active team profile in the sidebar to manage integrations.
+</div>
+
+<div id="admin-integrations-panel">
+  <div class="surface-card">
+    <div class="toolbar">
+      <div>
+        <h2>Encrypted Integrations Vault (AES-256-GCM)</h2>
+        <p class="card-desc" style="margin:0;">Secrets are encrypted at rest before saving to MongoDB and masked in the UI.</p>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-sm" id="run-batch-job-btn">Auto-Assign Daily Rep Batches</button>
+        <button class="btn btn-accent btn-sm" id="run-5day-job-btn">Run 5-Day SMTP Fallback Check</button>
+      </div>
+    </div>
+    <div id="integrations-list"></div>
+  </div>
+
+  <div class="surface-card">
+    <h2>Recent Outbound Dispatch Outbox</h2>
+    <p class="card-desc">Webhook pushes and <span class="mono">mail.syncgaze.in</span> SMTP fallback messages staged or sent live.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Channel</th>
+            <th>Company</th>
+            <th>Destination / From</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="outbox-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>

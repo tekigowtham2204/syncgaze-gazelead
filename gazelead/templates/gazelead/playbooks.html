@@ -1,0 +1,55 @@
+<div class="surface-card" id="playbook-create-card">
+  <h2>Add Vertical Playbook (Admin)</h2>
+  <p class="card-desc">Define repeatable India or Global diagnostic patterns mapped to a shipped SyncGaze build.</p>
+  <form id="playbook-form">
+    <div class="grid-3">
+      <div class="field">
+        <label for="pb-title">Playbook Title</label>
+        <input class="input" id="pb-title" placeholder="e.g. Healthcare Clinics (OPD Queue)" required />
+      </div>
+      <div class="field">
+        <label for="pb-geo">Geography</label>
+        <select class="select" id="pb-geo">
+          <option value="Both">Both (India &amp; Global)</option>
+          <option value="India">India</option>
+          <option value="Global">Global</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pb-pillar">Primary Pillar</label>
+        <select class="select" id="pb-pillar">
+          {% for p in pillars %}
+          <option value="{{ p.key }}">{{ p.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="pb-industry">Industry</label>
+        <input class="input" id="pb-industry" placeholder="Healthcare & Clinics" required />
+      </div>
+      <div class="field">
+        <label for="pb-proof">Matched SyncGaze Case Study</label>
+        <select class="select" id="pb-proof">
+          {% for cs in case_studies %}
+          <option value="{{ cs.key }}">{{ cs.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="pb-pain">Pain Hypothesis</label>
+        <textarea class="textarea" id="pb-pain" rows="2" required></textarea>
+      </div>
+      <div class="field">
+        <label for="pb-sol">Solution Architecture</label>
+        <textarea class="textarea" id="pb-sol" rows="2" required></textarea>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Playbook</button>
+  </form>
+</div>
+
+<div class="playbook-grid" id="playbook-grid"></div>
